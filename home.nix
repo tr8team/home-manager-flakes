@@ -1,4 +1,4 @@
-{ config, pkgs, atomi, user_config, upstream, ... }:
+{ config, pkgs, atomi, user_config, upstream, adminpkgs, ... }:
 
 let
   linux = import ./home-template-linux.nix {
@@ -11,4 +11,10 @@ let
   };
 in
 let outputs = (if user_config.kernel == "linux" then linux else darwin); in
-upstream.mutate { inherit outputs user_config; nixpkgs = pkgs; }
+let upstream_result = upstream.mutate { inherit outputs user_config; nixpkgs = pkgs; }; in
+let admin_mutate = import "${adminpkgs}/default.nix"; in
+admin_mutate {
+  nixpkgs = pkgs;
+  outputs = upstream_result;
+  system = "${user_config.arch}-${user_config.kernel}";
+}

@@ -12,6 +12,7 @@
     nixpkgs-2305.url = "nixpkgs/nixos-23.05";
     nixpkgs-feb-05-24.url = "nixpkgs/057f9aecfb71c4437d2b27d3323df7f93c010b7e";
     upstreampkgs.url = "github:tr8team/home-manager-upstream";
+    adminpkgs = { url = "github:tr8team/home-manager-admin"; flake = false; };
 
     atomipkgs.url = "github:kirinnee/test-nix-repo/v22.2.0";
 
@@ -34,6 +35,7 @@
     , nixpkgs-feb-05-24
     , atomipkgs
     , upstreampkgs
+    , adminpkgs
     , home-manager
     } @inputs:
     let user_config = import ./user_config.nix; in
@@ -52,7 +54,7 @@
           inherit pkgs;
           modules = [ ./home.nix ];
           extraSpecialArgs = {
-            inherit atomi user_config upstream;
+            inherit atomi user_config upstream adminpkgs;
           };
         };
       };
