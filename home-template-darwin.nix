@@ -32,12 +32,13 @@ let
       cachix
       kubectl
       docker
-      claude-code
     ];
     ##################################################
     # Addtional environment variables for your shell #
     ##################################################
-    home.sessionVariables = { };
+    home.sessionVariables = {
+      CLAUDE_CODE_MAX_OUTPUT_TOKENS = "128000";
+    };
 
     #################################
     # Addtional PATH for your shell #

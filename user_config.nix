@@ -1,10 +1,10 @@
 {
   # This is your machine's user, $USER
-  user = "nicolasdarmadja";
+  user = "aditya";
   # This is your GitHub user
-  email = "kirinnee97@gmail.com";
+  email = "aditya@tr8.io";
   # This is your GitHub username and your git sign-off
-  gituser = "kirinnee";
+  gituser = "tr8aditya";
   # System target, see README
   arch = "aarch64";
   kernel = "darwin";
